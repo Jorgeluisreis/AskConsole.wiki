@@ -57,6 +57,9 @@ AskConsole/
 
     - **[GeminiApiClient.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-geminiapiclient)**: Implementa a comunicação com a API Gemini, enviando solicitações e processando respostas.
 
+  - **service/**: Contém a classe de interação do chat com o Gemini
+    - **[ConsoleService.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-consoleservice)**: Gerencia o armazenamento e recuperação de conversas, facilitando o armazenamento persistente.
+
   - **util/**: Contém utilitários e classes auxiliares para a aplicação.
 
     - **[ConversationManager.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-conversationmanager)**: Gerencia o armazenamento e recuperação de conversas, facilitando o armazenamento persistente.
