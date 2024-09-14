@@ -2,7 +2,7 @@
 
 A classe `Main` é o ponto de entrada principal da aplicação `AskConsole`. Sua função é configurar e iniciar a aplicação, gerenciando a inicialização dos componentes principais e exibindo o menu para o usuário.
 
-## Descrição dos Componentes
+### Descrição dos Componentes
 
 ### Objetos e Inicialização
 
@@ -35,7 +35,7 @@ Essa estrutura garante que a aplicação seja configurada corretamente com base 
 
 A classe `ApiKeyManager` é responsável pelo gerenciamento da chave API utilizada para autenticação na API Gemini. Ela cuida da carga, verificação, importação e armazenamento da chave API.
 
-## Descrição dos Componentes
+### Descrição dos Componentes
 
 ### Atributos
 
