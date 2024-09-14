@@ -55,8 +55,6 @@ AskConsole/
 
     - **GeminiApiClient.java**: Implementa a comunicação com a API Gemini, enviando solicitações e processando respostas.
 
-  - **model/**: Diretório para modelos de dados, caso existam. Define as estruturas de dados usadas pela aplicação.
-
   - **util/**: Contém utilitários e classes auxiliares para a aplicação.
 
     - **ConversationManager.java**: Gerencia o armazenamento e recuperação de conversas, facilitando o armazenamento persistente.
