@@ -232,7 +232,7 @@ Esta classe é crucial para gerenciar a interação com o usuário e manter o hi
 
 A classe `ConversationManager` é responsável por gerenciar as conversas, incluindo a criação de arquivos de conversa, o armazenamento e recuperação de mensagens, e a listagem de conversas existentes.
 
-## Descrição dos Componentes
+### Descrição dos Componentes
 
 ### Atributos
 
@@ -304,6 +304,97 @@ A classe `ConversationManager` é responsável por gerenciar as conversas, inclu
 - O formato JSON dos arquivos de conversa inclui informações como hash, título e uma lista de mensagens com timestamps.
 
 Esta classe é essencial para o gerenciamento eficiente das conversas e para garantir que o histórico de conversas seja armazenado e acessado corretamente.
+
+# Classe `JsonUtil`
+
+A classe `JsonUtil` fornece métodos utilitários para criar e processar objetos JSON usados na comunicação com a API Gemini.
+
+### Descrição dos Componentes
+
+### Métodos Públicos
+
+- **`String createJsonRequestBody(String prompt)`**
+  - **Descrição**: Cria um corpo de requisição JSON para enviar para a API Gemini com base no prompt fornecido.
+  - **Parâmetros**:
+    - `prompt`: Texto que será enviado como entrada para a API.
+  - **Retorno**: O corpo da requisição JSON como uma `String`.
+  - **Funcionamento**:
+    - Cria um objeto JSON que contém o prompt formatado para a API.
+    - Adiciona configurações de segurança para filtrar conteúdos potencialmente prejudiciais.
+    - Define configurações de geração como `temperature` e `topP`.
+  - **Exemplo**:
+    ```json
+    {
+      "contents": [
+        {
+          "role": "user",
+          "parts": [
+            {
+              "text": "Seu prompt aqui"
+            }
+          ]
+        }
+      ],
+      "safetySettings": [
+        {
+          "category": "HARM_CATEGORY_HATE_SPEECH",
+          "threshold": "BLOCK_ONLY_HIGH"
+        },
+        ...
+      ],
+      "generationConfig": {
+        "temperature": 0.5,
+        "topP": 0.99
+      }
+    }
+    ```
+
+- **`String parseGeminiResponse(String jsonResponse)`**
+  - **Descrição**: Processa a resposta JSON recebida da API Gemini e extrai o texto relevante da resposta.
+  - **Parâmetros**:
+    - `jsonResponse`: Resposta JSON recebida da API.
+  - **Retorno**: Texto extraído da resposta JSON.
+  - **Exceções**:
+    - `JSONException`: Se a resposta JSON estiver vazia, nula ou não contiver as chaves esperadas.
+  - **Funcionamento**:
+    - Verifica se a resposta contém a chave `candidates`.
+    - Obtém o primeiro candidato e verifica se contém o campo `content`.
+    - Extraí o texto da primeira parte do conteúdo.
+  - **Exemplo**:
+    ```json
+    {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "Resposta da IA aqui"
+              }
+            ]
+          }
+        }
+      ]
+    }
+    ```
+
+### Métodos Privados
+
+- **`void addSafetySetting(JSONArray array, String category, String threshold)`**
+  - **Descrição**: Adiciona um objeto de configuração de segurança a um array JSON.
+  - **Parâmetros**:
+    - `array`: O array JSON ao qual o objeto de configuração será adicionado.
+    - `category`: Categoria da configuração de segurança.
+    - `threshold`: Limite da configuração de segurança.
+  - **Funcionamento**:
+    - Cria um objeto JSON com a categoria e o limite fornecidos.
+    - Adiciona o objeto ao array JSON.
+
+### Notas
+
+- **Configurações de Segurança**: A classe `JsonUtil` inclui configurações de segurança para evitar conteúdo prejudicial, como discurso de ódio e conteúdo sexual explícito.
+- **Formatação da Resposta**: O método `parseGeminiResponse` assume que a resposta da API está bem formatada e segue a estrutura esperada. Erros são lançados se as chaves esperadas não estiverem presentes.
+
+Esta classe é essencial para a criação de requisições e o processamento de respostas da API Gemini, garantindo que a comunicação com a API seja adequada e que as respostas sejam interpretadas corretamente.
 
 
 
