@@ -65,10 +65,6 @@ AskConsole/
 
     - **TextFormatter.java**: Auxilia na formatação e exibição de textos no console, incluindo a aplicação de estilos e cores.
 
-  - **test/**: Contém arquivos de teste para a aplicação, garantindo a qualidade e funcionamento correto do código.
-
-- **target/**: Diretório gerado pelo Maven durante o processo de build. Contém arquivos compilados e pacotes do projeto.
-
 - **pom.xml**: Arquivo de configuração do Maven que define as dependências do projeto, plugins e outras configurações necessárias para a construção da aplicação.
 
 
