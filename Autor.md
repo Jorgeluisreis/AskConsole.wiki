@@ -5,4 +5,5 @@ Formado em **Análise e Desenvolvimento de Sistemas pela Estácio (2023)**, sou 
 
 ### Contatos
 Linkedin: [Jorge Luis](https://linkedin.com/in/ojorge-luis)
+
 Email: [ctt.jluis@gmail.com](mailto:ctt.jluis@gmail.com)
