@@ -418,9 +418,9 @@ A classe `TextFormatter` fornece funcionalidades para formatar textos com base e
       Olá, **mundo!** Como **você** está?
       ```
     - **Saída**:
-      ```text
+     
       Olá, **mundo!** Como **você** está?
-      ```
+      
 
 ### Notas
 
