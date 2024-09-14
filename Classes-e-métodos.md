@@ -1,19 +1,48 @@
-# Arquitetura dos métodos
+## Arquitetura dos métodos
 
 ``` mermaid
-graph LR
-    ChatHandler[ChatHandler] -->|Gerencia a lógica das conversas| Interação[Interação com o usuário]
-    ChatHandler -->|Usa| Texto[Formatação de texto]
-    ChatHandler -->|Interage com| ApiKey[Gerenciador de Chave API]
+graph TD
+    subgraph Main
+        A[Main] --> B[MenuManager]
+    end
     
-    MenuManager[MenuManager] -->|Exibe o menu e processa escolhas| Exibição[Exibição do menu]
-    MenuManager -->|Gerencia| ApiKey
-    MenuManager -->|Gerencia| Conversas[Histórico de conversas]
-
-    ApiKey -->|Usa para comunicação com| Gemini[Cliente da API Gemini]
-    Gemini -->|Processa dados usando| JsonUtil[Utilitário JSON]
-    Conversas -->|Usa para armazenar e recuperar| JsonUtil
-    Texto -->|Formata textos usando| JsonUtil
+    subgraph MenuManager
+        B --> C[ChatHandler]
+        B --> D[ApiKeyManager]
+        B --> E[ConversationManager]
+        B --> F[TextFormatter]
+        B --> G[JsonUtil]
+    end
+    
+    subgraph ChatHandler
+        C --> H[ConsoleService]
+        C --> I[TextFormatter]
+    end
+    
+    subgraph ConsoleService
+        H --> J[ApiKeyManager]
+        H --> K[GeminiApiClient]
+    end
+    
+    subgraph GeminiApiClient
+        K --> L[ApiKeyManager]
+    end
+    
+    subgraph ApiKeyManager
+        D --> M[GeminiApiClient]
+    end
+    
+    subgraph ConversationManager
+        E --> N[JsonUtil]
+    end
+    
+    subgraph TextFormatter
+        F --> O[ConsoleService]
+    end
+    
+    subgraph JsonUtil
+        G --> P[ConversationManager]
+    end
 
 ```
 
