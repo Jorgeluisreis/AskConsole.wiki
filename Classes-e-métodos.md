@@ -396,5 +396,39 @@ A classe `JsonUtil` fornece métodos utilitários para criar e processar objetos
 
 Esta classe é essencial para a criação de requisições e o processamento de respostas da API Gemini, garantindo que a comunicação com a API seja adequada e que as respostas sejam interpretadas corretamente.
 
+# Classe `TextFormatter`
+
+A classe `TextFormatter` fornece funcionalidades para formatar textos com base em regras específicas, como a aplicação de negrito a trechos de texto.
+
+### Descrição dos Componentes
+
+### Métodos Públicos
+
+- **`String formatText(String input)`**
+  - **Descrição**: Formata o texto de entrada aplicando negrito a trechos delimitados por `**`.
+  - **Parâmetros**:
+    - `input`: Texto a ser formatado.
+  - **Retorno**: Texto formatado com negrito aplicado às partes que estavam delimitadas por `**`.
+  - **Funcionamento**:
+    - Utiliza expressões regulares para identificar trechos de texto delimitados por `**`.
+    - Substitui esses trechos por uma versão formatada em negrito usando a biblioteca Jansi.
+  - **Exemplo**:
+    - **Entrada**:
+      ```text
+      Olá, **mundo**! Como **você** está?
+      ```
+    - **Saída**:
+      ```text
+      Olá, \033[1mmundo\033[0m! Como \033[1mvocê\033[0m está?
+      ```
+
+### Notas
+
+- **Expressões Regulares**: A classe usa expressões regulares para localizar padrões de texto que precisam ser formatados. No exemplo fornecido, o padrão `\\*\\*(.*?)\\*\\*` identifica texto entre dois pares de asteriscos.
+- **Biblioteca Jansi**: A formatação em negrito é realizada usando a biblioteca Jansi, que permite aplicar estilos de texto em ambientes de terminal.
+
+A classe `TextFormatter` é útil para aplicar formatação específica a textos antes de exibi-los no console, melhorando a legibilidade e a apresentação das mensagens.
+
+
 
 
