@@ -93,3 +93,58 @@ A classe `ApiKeyManager` é responsável pelo gerenciamento da chave API utiliza
 
 Esta classe assegura que a chave API seja gerenciada de forma eficiente, fornecendo métodos para importação, validação e armazenamento, além de lidar com possíveis erros e estados inválidos.
 
+
+## Classe `GeminiApiClient`
+
+A classe `GeminiApiClient` é responsável por interagir com a API Gemini para enviar solicitações e receber respostas. Ela gerencia a autenticação e a comunicação com a API, enviando prompts e processando as respostas.
+
+### Descrição dos Componentes
+
+### Atributos
+
+- **`GEMINI_MODEL`**: Constante que define o modelo de linguagem a ser utilizado na API (`gemini-1.5-flash`).
+- **`apiKey`**: Variável que armazena a chave API necessária para autenticação.
+
+### Construtor
+
+- **`GeminiApiClient(String apiKey)`**
+  - **Descrição**: Construtor da classe que inicializa a instância com a chave API fornecida.
+  - **Parâmetros**: 
+    - `apiKey`: A chave API para autenticação com a API Gemini.
+
+### Métodos Públicos
+
+- **`boolean isApiKeyValid()`**
+  - **Descrição**: Verifica se a chave API é válida, ou seja, não é nula e não está vazia ou em branco.
+  - **Retorno**: `true` se a chave API for válida, `false` caso contrário.
+
+- **`String sendRequest(String prompt)`**
+  - **Descrição**: Envia um prompt para a API Gemini e retorna a resposta. A chave API deve ser válida.
+  - **Parâmetros**:
+    - `prompt`: O texto do prompt a ser enviado para a API.
+  - **Retorno**: A resposta da API como uma `String`.
+  - **Exceções**:
+    - `IllegalStateException`: Se a chave API não estiver definida ou for inválida.
+    - `IOException`: Se ocorrer um erro durante a requisição HTTP ou ao processar a resposta.
+
+### Fluxo de Execução
+
+1. **Verificação da Chave API**: O método `sendRequest()` verifica se a chave API é válida antes de prosseguir com a solicitação.
+2. **Criação do Corpo da Requisição**: O método `sendRequest()` utiliza `JsonUtil.createJsonRequestBody(prompt)` para criar o corpo JSON da solicitação.
+3. **Envio da Solicitação**:
+   - Cria uma URL para a API Gemini com o modelo e a chave API.
+   - Configura a conexão HTTP para o método POST e define o tipo de conteúdo como `application/json`.
+   - Envia o corpo da solicitação para a API.
+4. **Processamento da Resposta**:
+   - Verifica o código de resposta HTTP.
+   - Se o código for `HTTP_OK`, lê a resposta da API e a retorna.
+   - Se o código for diferente, lança uma `IOException` com a mensagem de erro.
+
+### Notas
+
+- A URL de solicitação é montada com base no modelo de linguagem e na chave API fornecida.
+- O método `sendRequest()` espera que o corpo da solicitação esteja no formato JSON, que é gerado pela classe `JsonUtil`.
+- O método `isApiKeyValid()` é usado para garantir que a chave API esteja presente e seja válida antes de fazer qualquer solicitação.
+
+Esta classe é essencial para a comunicação com a API Gemini, garantindo que as solicitações sejam corretamente formatadas e autenticadas.
+
