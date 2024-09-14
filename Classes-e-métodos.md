@@ -228,4 +228,82 @@ A classe `ConsoleService` gerencia a interação do usuário com o sistema de ch
 
 Esta classe é crucial para gerenciar a interação com o usuário e manter o histórico das conversas organizadas e acessíveis.
 
+# Classe `ConversationManager`
+
+A classe `ConversationManager` é responsável por gerenciar as conversas, incluindo a criação de arquivos de conversa, o armazenamento e recuperação de mensagens, e a listagem de conversas existentes.
+
+## Descrição dos Componentes
+
+### Atributos
+
+- **`CONVERSATION_FOLDER`**: Constante que representa o diretório onde os arquivos de conversa são armazenados.
+- **`formatter`**: Instância de `DateTimeFormatter` usada para formatar timestamps das mensagens.
+
+### Construtor
+
+- **`ConversationManager()`**
+  - **Descrição**: Construtor da classe que verifica se o diretório de conversas existe e o cria se não estiver presente.
+
+### Métodos Públicos
+
+- **`String generateHash(String input)`**
+  - **Descrição**: Gera um hash MD5 a partir de uma string de entrada.
+  - **Parâmetros**:
+    - `input`: A string a ser convertida em hash.
+  - **Retorno**: O hash MD5 da string de entrada como uma `String`.
+  - **Exceções**:
+    - `NoSuchAlgorithmException`: Se o algoritmo MD5 não estiver disponível.
+
+- **`void saveMessage(String hash, String userMessage, String botMessage, LocalDateTime userTime, LocalDateTime botTime)`**
+  - **Descrição**: Salva uma mensagem do usuário e a resposta da IA em um arquivo JSON correspondente ao hash da conversa.
+  - **Parâmetros**:
+    - `hash`: Identificação única da conversa.
+    - `userMessage`: Mensagem enviada pelo usuário.
+    - `botMessage`: Resposta da IA.
+    - `userTime`: Timestamp da mensagem do usuário.
+    - `botTime`: Timestamp da resposta da IA.
+  - **Exceções**:
+    - `IOException`: Se ocorrer um erro ao escrever o arquivo.
+
+- **`List<String> listConversations()`**
+  - **Descrição**: Lista todos os arquivos de conversa no diretório `conversations/`.
+  - **Retorno**: Uma lista de nomes de arquivos de conversa (nomes dos arquivos com extensão `.json`).
+
+- **`String loadConversation(String hash)`**
+  - **Descrição**: Carrega o conteúdo de uma conversa a partir de um arquivo JSON baseado no hash fornecido.
+  - **Parâmetros**:
+    - `hash`: Identificação única da conversa.
+  - **Retorno**: O conteúdo do arquivo JSON como uma `String`.
+  - **Exceções**:
+    - `FileNotFoundException`: Se o arquivo de conversa não for encontrado.
+    - `IOException`: Se ocorrer um erro ao ler o arquivo.
+
+### Fluxo de Execução
+
+1. **Método `generateHash()`**:
+   - Converte a string de entrada em bytes e gera um hash MD5.
+   - Retorna o hash como uma string hexadecimal.
+
+2. **Método `saveMessage()`**:
+   - Verifica se o arquivo de conversa já existe. Se existir, lê seu conteúdo e adiciona as novas mensagens. Se não existir, cria um novo arquivo JSON.
+   - Adiciona as mensagens do usuário e da IA ao arquivo JSON com timestamps formatados.
+   - Salva o conteúdo atualizado no arquivo.
+
+3. **Método `listConversations()`**:
+   - Lista todos os arquivos com a extensão `.json` no diretório de conversas.
+   - Retorna a lista de nomes de arquivos.
+
+4. **Método `loadConversation()`**:
+   - Lê o conteúdo do arquivo JSON correspondente ao hash fornecido.
+   - Retorna o conteúdo do arquivo como uma string.
+
+### Notas
+
+- A classe utiliza JSON para armazenar e recuperar mensagens de conversas.
+- O diretório `conversations/` é criado se não existir no momento da inicialização da classe.
+- O formato JSON dos arquivos de conversa inclui informações como hash, título e uma lista de mensagens com timestamps.
+
+Esta classe é essencial para o gerenciamento eficiente das conversas e para garantir que o histórico de conversas seja armazenado e acessado corretamente.
+
+
 
