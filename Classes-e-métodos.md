@@ -2,6 +2,16 @@
 
 ``` mermaid
 graph TD
+    %% Definição dos estilos
+    classDef mainStyle fill:#f9f,stroke:#333,stroke-width:2px;
+    classDef menuStyle fill:#ccf,stroke:#333,stroke-width:2px;
+    classDef chatHandlerStyle fill:#cfc,stroke:#333,stroke-width:2px;
+    classDef consoleServiceStyle fill:#fcf,stroke:#333,stroke-width:2px;
+    classDef apiKeyManagerStyle fill:#ffc,stroke:#333,stroke-width:2px;
+    classDef conversationManagerStyle fill:#ccf,stroke:#333,stroke-width:2px;
+    classDef textFormatterStyle fill:#fdd,stroke:#333,stroke-width:2px;
+    classDef jsonUtilStyle fill:#cff,stroke:#333,stroke-width:2px;
+
     subgraph Main
         A[Main] --> B[MenuManager]
     end
@@ -43,6 +53,24 @@ graph TD
     subgraph JsonUtil
         G --> P[ConversationManager]
     end
+
+    %% Aplicação dos estilos
+    class A mainStyle;
+    class B menuStyle;
+    class C chatHandlerStyle;
+    class D apiKeyManagerStyle;
+    class E conversationManagerStyle;
+    class F textFormatterStyle;
+    class G jsonUtilStyle;
+    class H consoleServiceStyle;
+    class I textFormatterStyle;
+    class J apiKeyManagerStyle;
+    class K consoleServiceStyle;
+    class L apiKeyManagerStyle;
+    class M apiKeyManagerStyle;
+    class N jsonUtilStyle;
+    class O consoleServiceStyle;
+    class P jsonUtilStyle;
 
 ```
 
