@@ -148,3 +148,84 @@ A classe `GeminiApiClient` é responsável por interagir com a API Gemini para e
 
 Esta classe é essencial para a comunicação com a API Gemini, garantindo que as solicitações sejam corretamente formatadas e autenticadas.
 
+## Classe `ConsoleService`
+
+A classe `ConsoleService` gerencia a interação do usuário com o sistema de chat, incluindo o envio de mensagens para a API Gemini, a exibição do histórico de conversas e o gerenciamento do histórico da conversa.
+
+### Descrição dos Componentes
+
+### Atributos
+
+- **`geminiApiClient`**: Instância da classe `GeminiApiClient` utilizada para enviar solicitações para a API Gemini.
+- **`conversationManager`**: Instância da classe `ConversationManager` responsável por gerenciar e salvar o histórico das conversas.
+- **`hash`**: String que representa a identificação única da conversa.
+- **`conversationHistory`**: String que armazena o histórico da conversa atual.
+
+### Construtor
+
+- **`ConsoleService(GeminiApiClient geminiApiClient, ConversationManager conversationManager, String hash)`**
+  - **Descrição**: Construtor da classe que inicializa a instância com o cliente da API Gemini, o gerenciador de conversas e o hash da conversa.
+  - **Parâmetros**:
+    - `geminiApiClient`: Instância do `GeminiApiClient`.
+    - `conversationManager`: Instância do `ConversationManager`.
+    - `hash`: Identificação única da conversa.
+
+### Métodos Públicos
+
+- **`String chat(String userMessage)`**
+  - **Descrição**: Envia uma mensagem do usuário para a API Gemini e retorna a resposta da IA. Atualiza o histórico da conversa e salva a mensagem usando o `ConversationManager`.
+  - **Parâmetros**:
+    - `userMessage`: A mensagem do usuário a ser enviada para a API.
+  - **Retorno**: A resposta da IA como uma `String`.
+  - **Exceções**:
+    - `IOException`: Se ocorrer um erro durante a comunicação com a API.
+    - `JSONException`: Se houver um erro ao processar a resposta da API.
+
+- **`String getConversationHistory(String hash)`**
+  - **Descrição**: Recupera e exibe o histórico da conversa baseado no hash fornecido. Formata e exibe as mensagens com cores diferentes para o usuário e a IA.
+  - **Parâmetros**:
+    - `hash`: Identificação única da conversa para recuperar o histórico.
+  - **Retorno**: O histórico da conversa formatado como uma `String`.
+  - **Notas**:
+    - Se o arquivo JSON de histórico não estiver no formato correto ou não for encontrado, retorna uma mensagem de erro apropriada.
+    - Se o arquivo estiver vazio ou não contiver mensagens, inicia um novo chat.
+
+- **`void loadConversationHistory(String conversation)`**
+  - **Descrição**: Carrega o histórico da conversa a partir de uma string JSON e atualiza o atributo `conversationHistory`.
+  - **Parâmetros**:
+    - `conversation`: String JSON representando o histórico da conversa.
+  - **Exceções**:
+    - `JSONException`: Se houver um erro ao processar o JSON.
+
+- **`void clearHistory()`**
+  - **Descrição**: Limpa o histórico da conversa atual, redefinindo o atributo `conversationHistory` para uma string vazia.
+
+### Fluxo de Execução
+
+1. **Método `chat()`**:
+   - Concatena o histórico da conversa com a nova mensagem do usuário.
+   - Envia o prompt completo para a API Gemini e obtém a resposta.
+   - Atualiza o histórico da conversa com a nova mensagem e a resposta da IA.
+   - Salva a mensagem e a resposta no gerenciador de conversas.
+
+2. **Método `getConversationHistory()`**:
+   - Verifica se o arquivo de histórico existe e está no formato JSON.
+   - Lê o conteúdo do arquivo e formata as mensagens para exibição.
+   - Exibe o histórico formatado no console, com cores diferentes para o usuário e a IA.
+
+3. **Método `loadConversationHistory()`**:
+   - Converte a string JSON em um objeto e extrai as mensagens.
+   - Atualiza o histórico da conversa com as mensagens carregadas.
+
+4. **Método `clearHistory()`**:
+   - Reseta o histórico da conversa para uma string vazia.
+
+### Notas
+
+- A classe utiliza `Jansi` para adicionar cores ao texto exibido no console.
+- As mensagens são formatadas utilizando a classe `TextFormatter`.
+- O histórico de conversas é salvo em arquivos JSON na pasta `conversations/`.
+
+Esta classe é crucial para gerenciar a interação com o usuário e manter o histórico das conversas organizadas e acessíveis.
+
+
