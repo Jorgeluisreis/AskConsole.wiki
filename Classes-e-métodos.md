@@ -84,7 +84,7 @@ A classe `ApiKeyManager` é responsável pelo gerenciamento da chave API utiliza
   - **Descrição**: Salva a chave API atual no arquivo `api_key.ini`.
   - **Processo**: Escreve a chave API no arquivo `api_key.ini`, criando o arquivo se não existir. Exibe uma mensagem de erro se a operação falhar.
 
-## Fluxo de Execução
+### Fluxo de Execução
 
 1. **Inicialização**: O construtor da classe carrega a chave API existente (se houver) ao criar uma instância de `ApiKeyManager`.
 2. **Importação da Chave**: O método `importApiKey()` permite ao usuário importar uma nova chave API e a valida se necessário.
