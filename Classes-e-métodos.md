@@ -429,6 +429,76 @@ A classe `TextFormatter` fornece funcionalidades para formatar textos com base e
 
 A classe `TextFormatter` é útil para aplicar formatação específica a textos antes de exibi-los no console, melhorando a legibilidade e a apresentação das mensagens.
 
+# Classe `MenuManager`
+
+A classe `MenuManager` gerencia a exibição do menu principal da aplicação `AskConsole`, permitindo ao usuário iniciar um chat, continuar uma conversa, importar uma chave API, obter informações sobre o projeto ou sair do aplicativo.
+
+## Descrição dos Componentes
+
+### Atributos
+
+- **`private ConsoleService consoleService`**: Serviço para gerenciar a interação com o console e a comunicação com a API.
+- **`private final ApiKeyManager apiKeyManager`**: Gerenciador de chave API.
+- **`private final ConversationManager conversationManager`**: Gerenciador de conversas, responsável por listar e manter histórico de conversas.
+- **`DateTimeFormatter formatter`**: Formata a data e hora.
+
+### Construtor
+
+- **`public MenuManager(ConsoleService consoleService, ApiKeyManager apiKeyManager)`**
+  - **Descrição**: Inicializa o `MenuManager` com um serviço de console e um gerenciador de chave API.
+  - **Parâmetros**:
+    - `consoleService`: Instância de `ConsoleService`.
+    - `apiKeyManager`: Instância de `ApiKeyManager`.
+
+### Métodos Públicos
+
+- **`public void displayMenu()`**
+  - **Descrição**: Exibe o menu principal e processa a escolha do usuário. Dependendo da escolha, chama métodos para iniciar um chat, continuar uma conversa, importar uma chave API, mostrar informações sobre o projeto ou sair.
+  - **Exceções Lançadas**: 
+    - `IOException`: Se ocorrer um erro na leitura de entrada ou na escrita no console.
+
+### Métodos Privados
+
+- **`private boolean isValidInput(String input)`**
+  - **Descrição**: Verifica se a entrada do usuário é um número entre 0 e 4.
+  - **Parâmetros**:
+    - `input`: Entrada do usuário como `String`.
+  - **Retorno**: `true` se a entrada for válida, `false` caso contrário.
+
+- **`private void startNewChat()`**
+  - **Descrição**: Inicia uma nova conversa gerando um hash e criando uma instância de `ChatHandler` para gerenciar a conversa.
+  - **Exceções Lançadas**: 
+    - `IOException`: Se ocorrer um erro ao iniciar o chat.
+    - `NoSuchAlgorithmException`: Se ocorrer um erro ao gerar o hash.
+
+- **`private void continueChat()`**
+  - **Descrição**: Exibe uma lista de conversas salvas e permite ao usuário selecionar uma para continuar. Em seguida, carrega o histórico da conversa selecionada e inicia um chat com ela.
+  - **Exceções Lançadas**: 
+    - `IOException`: Se ocorrer um erro na leitura ou escrita no console.
+    - `NumberFormatException`: Se a entrada do usuário não for um número válido.
+    - `JSONException`: Se ocorrer um erro ao processar JSON.
+
+- **`private void showAbout()`**
+  - **Descrição**: Exibe informações sobre o projeto `AskConsole`, incluindo uma breve descrição e detalhes do desenvolvedor.
+  - **Exceções Lançadas**: 
+    - `IOException`: Se ocorrer um erro na leitura da entrada do usuário.
+
+- **`private void importApiKey()`**
+  - **Descrição**: Permite ao usuário importar uma chave API e atualiza o status com base no sucesso ou falha da operação.
+  - **Exceções Lançadas**: 
+    - `IOException`: Se ocorrer um erro na leitura da entrada do usuário.
+
+### Notas
+
+- **AnsiConsole**: Usado para estilizar a saída no console com cores e formatos especiais.
+- **ConsoleClear**: Usado para limpar a tela do console antes de exibir o menu.
+- **ChatHandler**: Classe responsável por iniciar e gerenciar uma conversa.
+- **ApiKeyManager**: Classe responsável por gerenciar e validar a chave API.
+- **ConversationManager**: Classe responsável por listar e gerenciar conversas salvas.
+
+A classe `MenuManager` fornece uma interface de usuário interativa para o `AskConsole`, permitindo gerenciar conversas e chaves API de forma eficiente e amigável.
+
+
 
 
 
