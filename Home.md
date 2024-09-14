@@ -45,25 +45,25 @@ AskConsole/
 
 - **src/main/java/com/jorgeluisreis/askconsole/**: Diretório principal onde o código-fonte da aplicação está localizado.
 
-  - **ChatHandler.java**: Responsável por gerenciar a lógica das conversas, incluindo a interação com o usuário e o processamento das respostas da API.
+  - **[ChatHandler.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-chathandler)**: Responsável por gerenciar a lógica das conversas, incluindo a interação com o usuário e o processamento das respostas da API.
 
   - **[Main.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-main)**: Ponto de entrada da aplicação. Inicializa e configura o ambiente, além de iniciar o menu principal.
 
-  - **MenuManager.java**: Gerencia o menu da aplicação, incluindo a exibição de opções e a navegação entre diferentes funcionalidades.
+  - **[MenuManager.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-menumanager)**: Gerencia o menu da aplicação, incluindo a exibição de opções e a navegação entre diferentes funcionalidades.
 
   - **client/**: Contém classes relacionadas à interação com a API Gemini.
 
-    - **ApiKeyManager.java**: Gerencia a chave API necessária para autenticação e acesso aos serviços da API.
+    - **[ApiKeyManager.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-apikeymanager)**: Gerencia a chave API necessária para autenticação e acesso aos serviços da API.
 
-    - **GeminiApiClient.java**: Implementa a comunicação com a API Gemini, enviando solicitações e processando respostas.
+    - **[GeminiApiClient.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-geminiapiclient)**: Implementa a comunicação com a API Gemini, enviando solicitações e processando respostas.
 
   - **util/**: Contém utilitários e classes auxiliares para a aplicação.
 
-    - **ConversationManager.java**: Gerencia o armazenamento e recuperação de conversas, facilitando o armazenamento persistente.
+    - **[ConversationManager.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-conversationmanager)**: Gerencia o armazenamento e recuperação de conversas, facilitando o armazenamento persistente.
 
-    - **JsonUtil.java**: Fornece métodos utilitários para manipulação de dados JSON, como análise e serialização.
+    - **[JsonUtil.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-jsonutil)**: Fornece métodos utilitários para manipulação de dados JSON, como análise e serialização.
 
-    - **TextFormatter.java**: Auxilia na formatação e exibição de textos no console, incluindo a aplicação de estilos e cores.
+    - **[TextFormatter.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-textformatter)**: Auxilia na formatação e exibição de textos no console, incluindo a aplicação de estilos e cores.
 
 - **pom.xml**: Arquivo de configuração do Maven que define as dependências do projeto, plugins e outras configurações necessárias para a construção da aplicação.
 
