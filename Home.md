@@ -1,4 +1,6 @@
-# Estrutura do Projeto
+<p align="center">
+  <img src="https://i.imgur.com/8YBKZWj.png" alt="AskConsole Logo">
+</p>
 
 A estrutura do projeto **AskConsole** é organizada da seguinte maneira:
 
