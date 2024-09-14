@@ -1,1 +1,1 @@
-![Foto](https://i.imgur.com/fXLm95a.jpeg)
+<img src="https://i.imgur.com/fXLm95a.jpeg" alt="Perfil" width="300" />
