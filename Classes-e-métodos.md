@@ -3,14 +3,14 @@
 ``` mermaid
 graph TD
     %% Definição dos estilos
-    classDef mainStyle fill:#f9f,stroke:#333,stroke-width:2px;
-    classDef menuStyle fill:#ccf,stroke:#333,stroke-width:2px;
-    classDef chatHandlerStyle fill:#cfc,stroke:#333,stroke-width:2px;
-    classDef consoleServiceStyle fill:#fcf,stroke:#333,stroke-width:2px;
-    classDef apiKeyManagerStyle fill:#ffc,stroke:#333,stroke-width:2px;
-    classDef conversationManagerStyle fill:#ccf,stroke:#333,stroke-width:2px;
-    classDef textFormatterStyle fill:#fdd,stroke:#333,stroke-width:2px;
-    classDef jsonUtilStyle fill:#cff,stroke:#333,stroke-width:2px;
+    classDef mainStyle fill:#f9f,stroke:#333,stroke-width:2px,color:#fff;
+    classDef menuStyle fill:#ccf,stroke:#333,stroke-width:2px,color:#fff;
+    classDef chatHandlerStyle fill:#cfc,stroke:#333,stroke-width:2px,color:#fff;
+    classDef consoleServiceStyle fill:#fcf,stroke:#333,stroke-width:2px,color:#fff;
+    classDef apiKeyManagerStyle fill:#ffc,stroke:#333,stroke-width:2px,color:#fff;
+    classDef conversationManagerStyle fill:#ccf,stroke:#333,stroke-width:2px,color:#fff;
+    classDef textFormatterStyle fill:#fdd,stroke:#333,stroke-width:2px,color:#fff;
+    classDef jsonUtilStyle fill:#cff,stroke:#333,stroke-width:2px,color:#fff;
 
     subgraph Main
         A[Main] --> B[MenuManager]
@@ -71,7 +71,6 @@ graph TD
     class N jsonUtilStyle;
     class O consoleServiceStyle;
     class P jsonUtilStyle;
-
 ```
 
 ## Classe `Main`
