@@ -415,11 +415,11 @@ A classe `TextFormatter` fornece funcionalidades para formatar textos com base e
   - **Exemplo**:
     - **Entrada**:
       ```text
-      Olá, **mundo**! Como **você** está?
+      Olá, **mundo!** Como **você** está?
       ```
     - **Saída**:
       ```text
-      Olá, \033[1mmundo\033[0m! Como \033[1mvocê\033[0m está?
+      Olá, **mundo!** Como **você** está?
       ```
 
 ### Notas
@@ -499,6 +499,49 @@ A classe `MenuManager` gerencia a exibição do menu principal da aplicação `A
 A classe `MenuManager` fornece uma interface de usuário interativa para o `AskConsole`, permitindo gerenciar conversas e chaves API de forma eficiente e amigável.
 
 
+# Classe `ChatHandler`
 
+A classe `ChatHandler` gerencia a interação com o usuário durante uma sessão de chat, processando mensagens e exibindo respostas.
+
+### Descrição dos Componentes
+
+### Atributos
+
+- **`private final ConsoleService consoleService`**: Serviço para gerenciar a comunicação com a API e o histórico das conversas.
+- **`private final BufferedReader reader`**: Leitor para capturar a entrada do usuário a partir do console.
+
+### Construtor
+
+- **`public ChatHandler(ConsoleService consoleService)`**
+  - **Descrição**: Inicializa o `ChatHandler` com um serviço de console fornecido.
+  - **Parâmetros**:
+    - `consoleService`: Instância de `ConsoleService`.
+
+### Métodos Públicos
+
+- **`public void startChat(String hash) throws IOException`**
+  - **Descrição**: Inicia uma nova sessão de chat ou continua uma conversa existente com base no histórico associado ao hash fornecido.
+  - **Parâmetros**:
+    - `hash`: Identificador da conversa a ser carregada.
+  - **Exceções Lançadas**:
+    - `IOException`: Se ocorrer um erro ao ler a entrada do usuário.
+  - **Comportamento**:
+    - Configura o ambiente de chat, exibe o histórico da conversa se disponível, e inicia um loop para processar as mensagens do usuário.
+    - Exibe respostas do sistema formatadas e gerencia a saída para o console.
+
+### Comportamento
+
+- Exibe uma mensagem de boas-vindas e o histórico da conversa, se disponível.
+- Processa entradas do usuário e exibe as respostas do sistema formatadas.
+- Permite sair do chat e retornar ao menu principal quando o usuário digita "/sair".
+
+### Notas
+
+- **AnsiConsole**: Utilizado para aplicar cores e estilos à saída no console.
+- **ConsoleClear**: Utilizado para limpar o console antes de iniciar uma nova sessão de chat.
+- **TextFormatter**: Utilizado para formatar as respostas recebidas do sistema.
+- **ApiKeyManager**: Pode ser utilizado para gerenciar e validar chaves API, embora não seja diretamente manipulado dentro desta classe.
+
+A classe `ChatHandler` proporciona uma interface interativa para o usuário, gerenciando sessões de chat e formatando a saída para uma experiência de conversa fluida.
 
 
