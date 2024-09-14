@@ -1,3 +1,22 @@
+# Arquitetura dos métodos
+
+``` mermaid
+graph LR
+    ChatHandler[ChatHandler] -->|Gerencia a lógica das conversas| Interação[Interação com o usuário]
+    ChatHandler -->|Usa| Texto[Formatação de texto]
+    ChatHandler -->|Interage com| ApiKey[Gerenciador de Chave API]
+    
+    MenuManager[MenuManager] -->|Exibe o menu e processa escolhas| Exibição[Exibição do menu]
+    MenuManager -->|Gerencia| ApiKey
+    MenuManager -->|Gerencia| Conversas[Histórico de conversas]
+
+    ApiKey -->|Usa para comunicação com| Gemini[Cliente da API Gemini]
+    Gemini -->|Processa dados usando| JsonUtil[Utilitário JSON]
+    Conversas -->|Usa para armazenar e recuperar| JsonUtil
+    Texto -->|Formata textos usando| JsonUtil
+
+```
+
 ## Classe `Main`
 
 A classe `Main` é o ponto de entrada principal da aplicação `AskConsole`. Sua função é configurar e iniciar a aplicação, gerenciando a inicialização dos componentes principais e exibindo o menu para o usuário.
