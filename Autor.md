@@ -1,1 +1,1 @@
-<img src="https://i.imgur.com/fXLm95a.jpeg" alt="Perfil" width="300" />
+<img src="https://i.imgur.com/fXLm95a.jpeg" alt="Perfil" width="250" />
