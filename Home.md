@@ -47,7 +47,7 @@ AskConsole/
 
   - **ChatHandler.java**: Responsável por gerenciar a lógica das conversas, incluindo a interação com o usuário e o processamento das respostas da API.
 
-  - **Main.java**: Ponto de entrada da aplicação. Inicializa e configura o ambiente, além de iniciar o menu principal.
+  - **[Main.java](https://github.com/Jorgeluisreis/AskConsole/wiki/Classes-e-métodos#classe-main)**: Ponto de entrada da aplicação. Inicializa e configura o ambiente, além de iniciar o menu principal.
 
   - **MenuManager.java**: Gerencia o menu da aplicação, incluindo a exibição de opções e a navegação entre diferentes funcionalidades.
 
