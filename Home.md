@@ -25,7 +25,6 @@ AskConsole/
 │                       ├── client/
 │                       │   ├── ApiKeyManager.java
 │                       │   └── GeminiApiClient.java
-│    
 │                       ├── util/
 │                       │   ├── ConversationManager.java
 │                       │   ├── JsonUtil.java
